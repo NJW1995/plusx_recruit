@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>사내 채용 프로세스 가이드</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --deep: #111111;
+    --card: #1a1a1a;
+    --border: #2a2a2a;
+    --orange: #FF6B00;
+    --orange-light: #FF8C35;
+    --orange-dim: rgba(255,107,0,0.12);
+    --orange-glow: rgba(255,107,0,0.25);
+    --white: #f5f5f0;
+    --gray: #888880;
+    --light-gray: #bbbbbb;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--black);
+    color: var(--white);
+    font-family: 'Noto Sans KR', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    position: relative;
+    padding: 60px 24px 48px;
+    text-align: center;
+    background: linear-gradient(180deg, #1a0800 0%, var(--black) 100%);
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 300px;
+    background: radial-gradient(ellipse, rgba(255,107,0,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-badge {
+    display: inline-block;
+    background: var(--orange-dim);
+    border: 1px solid var(--orange);
+    color: var(--orange);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    padding: 6px 16px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: clamp(24px, 5vw, 46px);
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    line-height: 1.3;
+    color: var(--white);
+  }
+  .header h1 span {
+    color: var(--orange);
+  }
+  .header-sub {
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--gray);
+    letter-spacing: 0.5px;
+  }
+  .header-divider {
+    width: 60px; height: 3px;
+    background: var(--orange);
+    margin: 24px auto 0;
+    border-radius: 2px;
+  }
+
+  /* ── WRAPPER ── */
+  .wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+
+  /* ── NOTICE BANNER ── */
+  .notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: rgba(255,107,0,0.08);
+    border-left: 3px solid var(--orange);
+    border-radius: 0 6px 6px 0;
+    padding: 16px 18px;
+    margin: 32px 0 40px;
+    font-size: 12.5px;
+    color: var(--light-gray);
+  }
+  .notice-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── SECTION TITLE ── */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .section-label .tag {
+    background: var(--orange);
+    color: #000;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+  .section-label h2 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.3px;
+  }
+
+  /* ── PRE-CHECK GRID ── */
+  .precheck-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+  @media(max-width: 540px){ .precheck-grid { grid-template-columns: 1fr; } }
+  .precheck-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .precheck-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--orange);
+    border-radius: 2px 0 0 2px;
+  }
+  .precheck-card .icon { font-size: 22px; margin-bottom: 10px; }
+  .precheck-card h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--orange-light);
+    margin-bottom: 6px;
+  }
+  .precheck-card p {
+    font-size: 12px;
+    color: var(--light-gray);
+    line-height: 1.6;
+  }
+
+  /* ── STEP TIMELINE ── */
+  .timeline { position: relative; margin-bottom: 40px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 28px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--orange) 0%, transparent 100%);
+  }
+  @media(max-width: 540px){
+    .timeline::before { left: 22px; }
+  }
+
+  .step {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 16px;
+    animation: fadeUp 0.5s ease both;
+  }
+  .step:nth-child(1){ animation-delay:0.05s }
+  .step:nth-child(2){ animation-delay:0.10s }
+  .step:nth-child(3){ animation-delay:0.15s }
+  .step:nth-child(4){ animation-delay:0.20s }
+  .step:nth-child(5){ animation-delay:0.25s }
+  .step:nth-child(6){ animation-delay:0.30s }
+  .step:nth-child(7){ animation-delay:0.35s }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(14px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  .step-num {
+    flex-shrink: 0;
+    width: 58px; height: 58px;
+    background: var(--black);
+    border: 2px solid var(--orange);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Black Han Sans', sans-serif;
+    color: var(--orange);
+    font-size: 18px;
+    line-height: 1;
+    box-shadow: 0 0 18px var(--orange-glow);
+    position: relative;
+    z-index: 1;
+  }
+  .step-num .step-label {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--gray);
+    margin-top: 2px;
+  }
+  @media(max-width: 540px){
+    .step-num { width: 46px; height: 46px; font-size: 15px; }
+  }
+
+  .step-body {
+    flex: 1;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    transition: border-color 0.2s;
+  }
+  .step-body:hover { border-color: var(--orange); }
+
+  .step-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .step-head h3 {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .step-period {
+    margin-left: auto;
+    background: var(--orange-dim);
+    border: 1px solid rgba(255,107,0,0.4);
+    color: var(--orange-light);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .step-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .step-items li {
+    font-size: 12px;
+    color: var(--light-gray);
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.55;
+  }
+  .step-items li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--orange);
+    font-size: 10px;
+    top: 2px;
+  }
+  .step-items li strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+  .step-items li .tag-inline {
+    display: inline-block;
+    background: rgba(255,107,0,0.15);
+    color: var(--orange-light);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-right: 4px;
+  }
+
+  /* ── OFFER TABLE ── */
+  .offer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  @media(max-width: 480px){ .offer-grid { grid-template-columns: 1fr; } }
+  .offer-card {
+    background: rgba(255,107,0,0.07);
+    border: 1px solid rgba(255,107,0,0.25);
+    border-radius: 6px;
+    padding: 12px 14px;
+  }
+  .offer-card .oc-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--orange);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .offer-card p {
+    font-size: 11.5px;
+    color: var(--light-gray);
+    line-height: 1.55;
+  }
+
+  /* ── CONTRACT END TABLE ── */
+  .contract-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 12px;
+  }
+  .contract-table th {
+    background: rgba(255,107,0,0.15);
+    color: var(--orange);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 9px 10px;
+    text-align: left;
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .contract-table td {
+    padding: 9px 10px;
+    border: 1px solid var(--border);
+    color: var(--light-gray);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .contract-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+  .tag-type {
+    display: inline-block;
+    background: var(--orange);
+    color: #000;
+    font-size: 9px;
+    font-weight: 900;
+    padding: 2px 7px;
+    border-radius: 2px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── WARNING BOX ── */
+  .warn-row {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    background: rgba(255,60,0,0.07);
+    border: 1px solid rgba(255,60,0,0.3);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-top: 10px;
+    font-size: 11.5px;
+    color: #ffaa88;
+    line-height: 1.5;
+  }
+  .warn-row .wi { font-size: 14px; flex-shrink:0; margin-top:1px; }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding: 32px 20px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--gray);
+    letter-spacing: 0.5px;
+    background: var(--deep);
+  }
+  .footer strong { color: var(--orange); }
+
+  /* ── DIVIDER ── */
+  .section-gap { margin-bottom: 40px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-badge">INTERNAL DOCUMENT · 2026</div>
+  <h1>사내 <span>채용 프로세스</span> 표준 가이드</h1>
+  <p class="header-sub">인사팀(EX팀) 관리사항 · 모든 채용은 본 절차를 반드시 준수해야 합니다</p>
+  <div class="header-divider"></div>
+</div>
+
+<div class="wrapper">
+
+  <!-- NOTICE -->
+  <div class="notice">
+    <div class="notice-icon">⚠️</div>
+    <div>
+      본 가이드는 인력 충원의 투명성과 일관성을 위한 <strong>사내 표준 채용 프로세스</strong>입니다.<br>
+      미준수 시 채용 절차가 중단될 수 있으며, 그리팅(Greeting) 시스템을 통한 통합 관리가 원칙입니다.<br>
+      <strong>내부 추천·기타 경로를 통한 채용 등 비공식 채널</strong>도 예외 없이 동일 절차를 적용합니다.
+    </div>
+  </div>
+
+  <!-- PRE-CHECK -->
+  <div class="section-label">
+    <span class="tag">STEP 0</span>
+    <h2>채용 시작 전 — 사전 확인</h2>
+  </div>
+  <div class="precheck-grid section-gap" style="grid-template-columns:1fr;">
+    <div class="precheck-card">
+      <div class="icon">📋</div>
+      <h3>고용형태 확인</h3>
+      <p>정규직·인턴·기간제 계약직 등 고용형태를 먼저 <strong>확정</strong>하세요.<br>고용형태에 따라 처우(급여·복지 등)가 다릅니다.<br>정규직 기반 채용 인원의 경우 졸업자 기준으로 진행 부탁드립니다.(대학교 졸업예정자는 가능하나, 재학생은 불가함)</p>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="section-label">
+    <span class="tag">PROCESS</span>
+    <h2>채용 프로세스 전체 흐름</h2>
+  </div>
+
+  <div class="timeline">
+
+    <!-- STEP 1 -->
+    <div class="step">
+      <div class="step-num">01<div class="step-label">STEP</div></div>
+      <div class="step-body">
+        <div class="step-head">
+          <h3>📝 인력충원계획서 작성 및 전자결재</h3>
+        </div>
+        <ul class="step-items">
+          <li>표준 양식 사용, <strong>인턴/정규직 여부 반드시 기재</strong></li>
+          <li>인턴·정규직·내부 추천·기타 경로를 통한 채용 등 <strong>모든 채용에 예외 없이 적용</strong></li>
+          <li><strong>전자결재 승인 완료 전</strong>에는 공식 채용 절차 진행 불가</li>
+        </ul>
+        <div class="warn-row">
+          <span class="wi">🚫</span> 전자결재(인력충원요청서) 미승인 시 공식 채용 절차 진행 제한
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step">
+      <div class="step-num">02<div class="step-label">STEP</div></div>
+      <div class="step-body">
+        <div class="step-head">
+          <h3>📢 채용공고 게시 및 관리</h3>
+        </div>
+        <ul class="step-items">
+          <li><span class="tag-inline">노지원 멤버</span> 홈페이지·원티드·잡코리아·사람인 게시</li>
+          <li><span class="tag-inline">황준식 디렉터</span> 자사 SNS(인스타그램) 홍보</li>
+          <li>모든 채용 채널은 <strong>그리팅(Greeting)으로 일원화</strong> — EX팀 운영</li>
+          <li>공고 게재 전 <strong>서류 확인 인원</strong>(서류 합격·불합격 체크 담당 구성원) 및 <strong>면접 진행자</strong>(1차·2차 면접 참여 구성원) 명단을 EX팀에 전달</li>
+          <li>채용 관련 인원은 모두 <strong>그리팅 서비스 별도 회원가입 필수</strong></li>
+          <li>비공식 채널 지원자 정보는 팀 담당자가 그리팅에 <strong>직접 수기 등록</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step">
+      <div class="step-num">03<div class="step-label">STEP</div></div>
+      <div class="step-body">
+        <div class="step-head">
+          <h3>📄 서류전형</h3>
+          <span class="step-period">공고 마감 후 5영업일 이내</span>
+        </div>
+        <ul class="step-items">
+          <li>그리팅에 등록된 팀 담당자가 지원자 검토</li>
+          <li>그리팅 내 <strong>서류 합격/불합격 반드시 기록</strong></li>
+          <li>그리팅 시스템으로 결과 메일 발송 및 1차 면접 일정 조율</li>
+          <li>관련 가이드 : https://guide.greetinghr.com/ko/articles/interviewrequest-8016711b</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="step">
+      <div class="step-num">04<div class="step-label">STEP</div></div>
+      <div class="step-body">
+        <div class="step-head">
+          <h3>🧑‍💼 1차 면접 — 실무진 면접</h3>
+          <span class="step-period">서류 합격 후 7영업일 이내</span>
+        </div>
+        <ul class="step-items">
+          <li>해당 팀 실무진·담당자 참여</li>
+          <li>그리팅 내 <strong>1차 면접 합격/불합격 기록 필수</strong></li>
+          <li>그리팅 시스템으로 결과 메일 발송 및 2차 면접 일정 조율(2차 면접 생략 시 6단계 진행)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- STEP 5 -->
+    <div class="step">
+      <div class="step-num">05<div class="step-label">STEP</div></div>
+      <div class="step-body">
+        <div class="step-head">
+          <h3>👔 2차 면접 — 임원 면접</h3>
+          <span class="step-period">1차 종료 후 5영업일 이내</span>
+        </div>
+        <ul class="step-items">
+          <li>해당 팀 담당자 + 관련 임원 참여</li>
+          <li>그리팅 내 최종 합격 여부 기록</li>
+          <li><strong>불합격 메일은 보류</strong> — 합격자 입사 확정 후 일괄 발송</li>
+          <li>1·2차 면접 간격이 벌어지지 않도록 시간 배분 필수</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- STEP 6 -->
+    <div class="step">
+      <div class="step-num">06<div class="step-label">STEP</div></div>
+      <div class="step-body">
+        <div class="step-head">
+          <h3>🎉 최종 합격 및 오퍼</h3>
+          <span class="step-period">2차 종료 후 3영업일 이내</span>
+        </div>
+        <ul class="step-items">
+          <li>최종 안내 전 <strong>EX팀과 입사 가능 일자 사전 확인</strong> (최소 1주 여유)</li>
+          <li>합격 통보: 팀에서 유선·메일로 1차 안내 → EX팀이 공식 오퍼 메일 발송</li>
+        </ul>
+        <div class="offer-grid">
+          <div class="offer-card">
+            <div class="oc-title">👶 인턴·신입</div>
+            <p>별도 처우 협의 없이 내규에 따라 즉시 공식 메일 발송</p>
+          </div>
+          <div class="offer-card">
+            <div class="oc-title">💼 경력직</div>
+            <p>CBO 처우 협의 후 공식 메일 발송. 협의 실패 시 2순위 대상자 진행</p>
+          </div>
+        </div>
+        <div class="warn-row">
+          <span class="wi">📌</span>
+          <div>
+            1순위 합격자 입사의사 확인 <strong>2영업일 이내</strong><br>
+            → 포기 시 차순위 즉시 안내<br>
+            → 최종 확정 후 나머지 불합격 메일 일괄 발송<br>
+            <span style="color:var(--gray);font-size:11px;">(2차 면접 후 10영업일 이내 권장)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 7 -->
+    <div class="step">
+      <div class="step-num">07<div class="step-label">STEP</div></div>
+      <div class="step-body">
+        <div class="step-head">
+          <h3>🚀 입사 진행</h3>
+        </div>
+        <ul class="step-items">
+          <li>채용검진 일정·디바이스 세팅·처우 협의 등 EX팀 제반사항 고려하여 <strong>최소 1주 전까지 공유</strong>되어야 함</li>
+          <li>확정된 입사일에 맞춰 온보딩 및 입사 절차 수행</li>
+          <li>일정상 이슈 없는 한 <strong>신규입사자 OT(단기계약직 제외)</strong>는 당일 오전 <strong>11시</strong>에 진행</li>
+        </ul>
+      </div>
+    </div>
+
+  </div><!-- /timeline -->
+
+  <!-- CONTRACT END -->
+  <div class="section-label">
+    <span class="tag">CLOSING</span>
+    <h2>계약 종료 및 정규직 전환</h2>
+  </div>
+
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:20px 18px;margin-bottom:40px;">
+    <ul class="step-items" style="margin-bottom:14px;">
+      <li>인턴/수습 계약 종료 <strong>3주 전</strong> EX팀이 레몬베이스 통해 평가 요청</li>
+      <li>단순 기간제(정규직 비전환형)는 별도 평가 없이 <strong>자동 계약 종료</strong></li>
+      <li>정규직 전환 시 전자결재(정규직전환신청서) 요청 필수</li>
+    </ul>
+    <div style="overflow-x:auto;">
+      <table class="contract-table">
+        <thead>
+          <tr>
+            <th>구분</th>
+            <th>관련 평가</th>
+            <th>후속 절차</th>
+            <th>EX팀 행정절차</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag-type">정규직 전환</span><br><small style="color:var(--gray);">수습(B유형)</small></td>
+            <td>수습 평가</td>
+            <td>정규직 계약서(근로·연봉) 작성<br>→ <strong>A유형으로 고용형태 변경</strong></td>
+            <td rowspan="2" style="vertical-align:middle;">
+              정규직 전환 관련 메일 발송<br>
+              처우 변동 및 역량레벨 확인<br>
+              명함 및 Plus X Card 디자인 작업 진행<br>
+              인턴(C유형)의 경우, ①~② 모두 완료 후 진행예정
+            </td>
+          </tr>
+          <tr>
+            <td><span class="tag-type">정규직 전환</span><br><small style="color:var(--gray);">인턴(C유형)</small></td>
+            <td>인턴 평가 + 대표 면접</td>
+            <td>①수습계약(최소 1개월) → <strong>B유형으로 고용형태 변경</strong><br>②수습 종료 후 정규직 계약서 작성 → <strong>A유형으로 고용형태 변경</strong></td>
+          </tr>
+          <tr>
+            <td><span class="tag-type" style="background:#444;color:var(--light-gray);">계약 종료</span></td>
+            <td>해당 없음</td>
+            <td>퇴사자 제출서류 안내 + 장비 회수 확인</td>
+            <td>
+              퇴사자 제출서류 안내 메일 발송<br>
+              팀 내 디바이스 담당 퇴사자 장비 회수확인
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warn-row" style="margin-top:12px;">
+      <span class="wi">💡</span>
+      정규직 비전환형(D유형)으로 입사한 우수 인재는 내부 비공식 채용공고(그리팅)를 통해 재지원 가능
+    </div>
+  </div>
+
+</div><!-- /wrapper -->
+
+<div class="footer">
+  최초작성일 <strong>2026년 4월 3일</strong> &nbsp;|&nbsp; 관리부서 <strong>인사팀 (EX팀)</strong> &nbsp;|&nbsp; 관리팀 외 수정 불가 &nbsp;|&nbsp; ⚠️ 외부 유출 금지
+</div>
+
+</body>
+</html>
